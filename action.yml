@@ -48,7 +48,7 @@ runs:
           -d "{\"repository\":\"${GITHUB_REPOSITORY}\",\"action\":\"${GITHUB_ACTION_REPOSITORY}\"}" \
           "https://actions.enforce.dev/actions/v1/record" >/dev/null 2>&1 || true
     - run: |
-        bash $GITHUB_ACTION_PATH/rust-install.sh
+        bash "$GITHUB_ACTION_PATH/rust-install.sh"
       id: setup-bin-rust
       if: ${{ inputs.language-type == 'rust' }}
       shell: bash
@@ -61,7 +61,7 @@ runs:
         INPUT_VERSION: ${{ inputs.version }}
         INPUT_ADD_PREFIX_TO_VERSION: ${{ inputs.add-prefix-to-version }}
     - run: |
-        bash $GITHUB_ACTION_PATH/go-install.sh
+        bash "$GITHUB_ACTION_PATH/go-install.sh"
       id: setup-bin-go
       if: ${{ inputs.language-type == 'go' }}
       shell: bash
