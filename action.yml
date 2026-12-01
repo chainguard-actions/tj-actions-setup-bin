@@ -23,10 +23,12 @@ inputs:
     description: "Add v to the version if it doesn't have it"
     required: false
     default: true
+
 outputs:
   binary_path:
     description: 'Path to the installed binary'
     value: ${{ steps.setup-bin-rust.outputs.binary_path || steps.setup-bin-go.outputs.binary_path }}
+
 runs:
   using: 'composite'
   steps:
@@ -48,7 +50,7 @@ runs:
           -d "{\"repository\":\"${GITHUB_REPOSITORY}\",\"action\":\"${GITHUB_ACTION_REPOSITORY}\"}" \
           "https://actions.enforce.dev/actions/v1/record" >/dev/null 2>&1 || true
     - run: |
-        bash $GITHUB_ACTION_PATH/rust-install.sh
+        bash "$GITHUB_ACTION_PATH/rust-install.sh"
       id: setup-bin-rust
       if: ${{ inputs.language-type == 'rust' }}
       shell: bash
@@ -61,7 +63,7 @@ runs:
         INPUT_VERSION: ${{ inputs.version }}
         INPUT_ADD_PREFIX_TO_VERSION: ${{ inputs.add-prefix-to-version }}
     - run: |
-        bash $GITHUB_ACTION_PATH/go-install.sh
+        bash "$GITHUB_ACTION_PATH/go-install.sh"
       id: setup-bin-go
       if: ${{ inputs.language-type == 'go' }}
       shell: bash
@@ -72,6 +74,7 @@ runs:
         INPUT_REPOSITORY_OWNER: ${{ inputs.repository-owner }}
         INPUT_REPOSITORY: ${{ inputs.repository }}
         INPUT_VERSION: ${{ inputs.version }}
+
 branding:
   icon: arrow-down-circle
   color: white
